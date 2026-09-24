@@ -22,6 +22,11 @@ Paste a public URL and get a server-side audit covering the boring-but-important
 - `robots.txt`
 - `sitemap.xml`
 - RSS / Atom autodiscovery
+- favicon and web manifest
+- Webmention endpoint and rel="me" identity links
+- richer Open Graph and Twitter / X card metadata
+- JSON-LD structured data, charset and theme-color metadata
+- skip-navigation accessibility signal
 - basic internal-link discoverability
 
 The report assigns a simple 0–100 score and explains what passed, what needs attention, and why it matters.
@@ -58,8 +63,8 @@ npm run preview
 ## Roadmap
 
 - [ ] broken-link crawler
-- [ ] favicon and web manifest checks
-- [ ] IndieWeb / Webmention checks
+- [x] favicon and web manifest checks
+- [x] IndieWeb / Webmention checks
 - [ ] deeper accessibility heuristics
 - [ ] shareable audit reports
 - [ ] historical score snapshots

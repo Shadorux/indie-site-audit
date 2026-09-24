@@ -40,7 +40,7 @@ const githubUrl = 'https://github.com/Shadorux/indie-site-audit';
           <section class="results" id="results" aria-live="polite">
             <div class="score-row">
               <div class="score" id="score"><span>—</span></div>
-              <div class="score-copy"><h2 id="result-title">Audit complete</h2><p id="result-url"></p></div>
+              <div class="score-copy"><h2 id="result-title">Audit complete</h2><p id="result-url"></p><p id="summary" class="summary"></p></div>
             </div>
             <div class="checks" id="checks"></div>
           </section>
@@ -49,9 +49,9 @@ const githubUrl = 'https://github.com/Shadorux/indie-site-audit';
         <section class="features">
           <h2>Useful checks. Zero ceremony.</h2>
           <div class="grid">
-            <article class="card"><b>Search-ready</b><p>Titles, descriptions, canonicals, heading structure, sitemaps and robots.txt.</p></article>
-            <article class="card"><b>Indie-web aware</b><p>RSS and Atom autodiscovery, internal links and the small details that make sites easier to find.</p></article>
-            <article class="card"><b>Open by default</b><p>No signup wall. No “book a demo.” The scanner and scoring logic live in the repository.</p></article>
+            <article class="card"><b>Search-ready</b><p>Titles, descriptions, canonicals, structured data, social metadata, sitemaps and robots.txt.</p></article>
+            <article class="card"><b>Indie-web aware</b><p>Feeds, Webmention, rel="me", favicons, manifests and the small details that make independent sites feel connected.</p></article>
+            <article class="card"><b>Accessible basics</b><p>Language, alt text, viewport setup and skip-navigation signals — useful checks without pretending to replace a full accessibility audit.</p></article>
           </div>
         </section>
       </main>
@@ -67,6 +67,7 @@ const githubUrl = 'https://github.com/Shadorux/indie-site-audit';
       const checks = document.querySelector('#checks');
       const score = document.querySelector('#score');
       const resultUrl = document.querySelector('#result-url');
+      const summary = document.querySelector('#summary');
       const error = document.querySelector('#error');
 
       form.addEventListener('submit', async (event) => {
@@ -82,6 +83,8 @@ const githubUrl = 'https://github.com/Shadorux/indie-site-audit';
           score.style.setProperty('--score', `${data.score * 3.6}deg`);
           score.querySelector('span').textContent = `${data.score}`;
           resultUrl.textContent = data.url;
+          const counts = data.checks.reduce((acc, item) => { acc[item.status]++; return acc; }, { pass: 0, warn: 0, fail: 0 });
+          summary.textContent = `${counts.pass} passed · ${counts.warn} suggestions · ${counts.fail} failed`;
           checks.innerHTML = data.checks.map((item) => `<article class="check ${item.status}"><div class="icon">${item.status === 'pass' ? '✓' : item.status === 'warn' ? '!' : '×'}</div><div><h3>${escapeHtml(item.label)}</h3><p>${escapeHtml(item.detail)}</p></div></article>`).join('');
           results.classList.add('show');
           results.scrollIntoView({ behavior: 'smooth', block: 'start' });
